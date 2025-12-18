@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ConvertText — محول ملفات شامل</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="ConvertText — محول ملفات احترافي يدعم PDF, Word, Excel, PowerPoint, JPG وأكثر">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">ConvertText Pro</a>
+      <nav class="nav">
+        <a href="#services">الخدمات</a>
+        <a href="#how">كيف يعمل</a>
+        <a href="https://wa.me/201006680563" target="_blank">تواصل</a>
+        <a href="http://localhost:8080/dashboard-standalone.html" target="_blank" rel="noopener" class="btn btn-small"
+          style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">🎛️ لوحة
+          التحكم</a>
+        <button id="themeToggle" class="btn btn-ghost" aria-label="تبديل الوضع الليلي">🌙</button>
+        <button id="subscribeBtn" class="btn btn-small btn-primary">اشتركوا في القناة</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>محول ملفات شامل <br><span style="color: var(--primary)">لجميع احتياجاتك</span></h1>
+        <p class="lead">حوّل بين PDF, Word, Excel, PowerPoint, JPG وأكثر بسهولة ودقة عالية</p>
+
+        <!-- Service Selection -->
+        <div class="service-selector">
+          <h3>اختر نوع التحويل:</h3>
+          <div class="service-categories">
+
+            <!-- PDF Conversions -->
+            <div class="category">
+              <h4>📄 تحويلات PDF</h4>
+              <div class="service-buttons">
+                <button class="service-btn active" data-service="pdf_to_word">
+                  <span class="icon">📝</span>
+                  <span class="text">PDF → Word</span>
+                </button>
+                <button class="service-btn" data-service="pdf_to_excel">
+                  <span class="icon">📊</span>
+                  <span class="text">PDF → Excel</span>
+                </button>
+                <button class="service-btn" data-service="pdf_to_powerpoint">
+                  <span class="icon">📽️</span>
+                  <span class="text">PDF → PowerPoint</span>
+                </button>
+                <button class="service-btn" data-service="pdf_to_jpg">
+                  <span class="icon">🖼️</span>
+                  <span class="text">PDF → JPG</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- To PDF Conversions -->
+            <div class="category">
+              <h4>📑 تحويل إلى PDF</h4>
+              <div class="service-buttons">
+                <button class="service-btn" data-service="word_to_pdf">
+                  <span class="icon">📝</span>
+                  <span class="text">Word → PDF</span>
+                </button>
+                <button class="service-btn" data-service="excel_to_pdf">
+                  <span class="icon">📊</span>
+                  <span class="text">Excel → PDF</span>
+                </button>
+                <button class="service-btn" data-service="powerpoint_to_pdf">
+                  <span class="icon">📽️</span>
+                  <span class="text">PowerPoint → PDF</span>
+                </button>
+                <button class="service-btn" data-service="jpg_to_pdf">
+                  <span class="icon">🖼️</span>
+                  <span class="text">JPG → PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PDF Tools -->
+            <div class="category">
+              <h4>🛠️ أدوات PDF</h4>
+              <div class="service-buttons">
+                <button class="service-btn" data-service="compress_pdf">
+                  <span class="icon">🗜️</span>
+                  <span class="text">ضغط PDF</span>
+                </button>
+                <button class="service-btn" data-service="merge_pdf">
+                  <span class="icon">🔗</span>
+                  <span class="text">دمج PDF</span>
+                </button>
+                <button class="service-btn" data-service="split_pdf">
+                  <span class="icon">✂️</span>
+                  <span class="text">تقسيم PDF</span>
+                </button>
+                <button class="service-btn" data-service="rotate_pdf">
+                  <span class="icon">🔄</span>
+                  <span class="text">تدوير PDF</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Upload Area -->
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileInput" hidden />
+          <div class="upload-icon">📂</div>
+          <div class="upload-instructions" id="uploadInstructions">
+            <h3>اسحب وأفلت الملف هنا</h3>
+            <p class="text-muted">أو اضغط لاختيار ملف من جهازك</p>
+            <p class="selected-service" id="selectedService">الخدمة المختارة: <strong>PDF → Word</strong></p>
+          </div>
+
+          <div class="file-info" id="fileInfo" hidden>
+            <span id="fileName"></span>
+            <button id="removeFile" class="remove-btn">إزالة</button>
+          </div>
+
+          <div class="actions">
+            <button id="convertBtn" class="btn btn-primary" disabled>تحويل الآن 🚀</button>
+            <button id="clearBtn" class="btn btn-ghost">مسح</button>
+          </div>
+
+          <div id="progressWrap" class="progress-wrap" hidden>
+            <div class="progress-container">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="statusText" class="status-text">جارٍ التحويل...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="margin-top: 60px;">
+      <h2 style="text-align: center; margin-bottom: 30px;">لماذا تختار ConvertText Pro؟</h2>
+      <div class="grid">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <strong>12+ خدمة</strong>
+          <p class="text-muted">تحويلات متعددة في مكان واحد</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">�</span>
+          <strong>دقة عالية</strong>
+          <p class="text-muted">نتائج احترافية للنصوص العربية</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <strong>آمن تماماً</strong>
+          <p class="text-muted">الملفات تُحذف فوراً بعد التحويل</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" style="margin-top: 60px; margin-bottom: 60px;">
+      <div class="card">
+        <h2>كيف يعمل ConvertText Pro</h2>
+        <ol style="padding-right: 20px; margin-top: 15px; line-height: 2;">
+          <li>اختر نوع التحويل من الأزرار أعلاه</li>
+          <li>ارفع الملف من جهازك أو بالسحب والإفلات</li>
+          <li>اضغط "تحويل الآن" وانتظر قليلاً</li>
+          <li>حمّل الملف الناتج فوراً واستمتع!</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 ConvertText Pro — كل الحقوق محفوظة</p>
+      <p class="muted">تم تصميم الموقع بواسطة حسام أحمد</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
